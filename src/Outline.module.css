@@ -1,0 +1,121 @@
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid rgba(240,192,64,.2);
+  border-radius: 4px;
+  padding: 2px 6px;
+  letter-spacing: 0.05em;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.empty {
+  padding: 20px 14px;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  font-family: var(--font-mono);
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 0.6875rem;
+  color: var(--text-dim);
+  opacity: 0.6;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--fast) var(--ease);
+  color: var(--text-muted);
+}
+
+.item:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.active {
+  background: var(--accent-dim) !important;
+  color: var(--accent) !important;
+  border-right: 2px solid var(--accent);
+}
+
+.marker {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--text-dim);
+  margin-top: 3px;
+  flex-shrink: 0;
+  width: 10px;
+}
+
+.active .marker { color: var(--accent); }
+
+.text {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Level indentation */
+.level1 { padding-left: 14px; }
+.level1 .text { font-weight: 600; font-size: 0.8rem; color: var(--text); }
+
+.level2 { padding-left: 14px; }
+.level2 .text { font-weight: 500; }
+
+.level3 { padding-left: 24px; }
+.level3 .text { font-size: 0.7rem; }
+
+.level4 { padding-left: 34px; }
+.level4 .text { font-size: 0.6875rem; opacity: 0.8; }
+
+.level5, .level6 { padding-left: 44px; }
+.level5 .text, .level6 .text { font-size: 0.6875rem; opacity: 0.6; }
