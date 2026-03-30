@@ -3,36 +3,7 @@
   flex-direction: column;
   height: 100vh;
   width: 100vw;
-  background: var(--bg);
   overflow: hidden;
-  position: relative;
-}
-
-/* Background grid — matches design system */
-.app::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.5;
-}
-
-.app::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 80% 50% at 50% 0%,
-    rgba(240,192,64,.04) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
 }
 
 .workspace {
@@ -40,6 +11,4 @@
   flex: 1;
   overflow: hidden;
   min-height: 0;
-  position: relative;
-  z-index: 1;
 }

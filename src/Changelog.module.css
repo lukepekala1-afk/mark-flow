@@ -1,0 +1,135 @@
+/* ── CHANGELOG PANEL — matches ReadScore .changelog-panel exactly ── */
+.changelogPanel {
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height var(--dur-mid) var(--ease-out),
+    opacity    var(--dur-mid) var(--ease-out);
+}
+
+/* Override hidden so CSS transition still works */
+.changelogPanel[hidden] {
+  display: block !important;
+  visibility: visible;
+  pointer-events: none;
+}
+
+.changelogPanel.open {
+  max-height: 480px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Matches ReadScore .changelog-inner */
+.changelogInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 1.25rem;
+}
+
+/* Matches ReadScore .changelog-header */
+.changelogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Matches ReadScore .changelog-title */
+.changelogTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* Matches ReadScore .changelog-gh-link */
+.changelogGhLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.changelogGhLink:hover { color: var(--foreground); }
+
+/* Matches ReadScore .changelog-content */
+.changelogContent {
+  overflow-y: auto;
+  max-height: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.changelogContent::-webkit-scrollbar       { width: 4px; }
+.changelogContent::-webkit-scrollbar-track { background: transparent; }
+.changelogContent::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 2px; }
+
+/* Matches ReadScore .changelog-release etc. */
+.changelogRelease        { display: flex; flex-direction: column; gap: 0.375rem; }
+.changelogReleaseHeader  { display: flex; align-items: baseline; gap: 0.625rem; }
+.changelogVersion        { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; color: var(--foreground); }
+.changelogDate           { font-family: var(--font-mono); font-size: 0.625rem; color: var(--muted-foreground); }
+
+.changelogLatestBadge {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--stat-score-fg);
+  background: var(--stat-score-bg);
+  border-radius: 999px;
+  padding: 0.1em 0.55em;
+}
+
+.changelogItems { list-style: none; display: flex; flex-direction: column; gap: 0.2rem; }
+
+.changelogItem {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  display: flex;
+  gap: 0.5rem;
+}
+.changelogItem::before { content: '—'; color: var(--ring); flex-shrink: 0; }
+
+/* Loading / error / empty states */
+.changelogLoading,
+.changelogError,
+.changelogEmpty {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  padding: 0.5rem 0;
+}
+
+.changelogError { color: var(--stat-error-fg); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.changelogSpinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--border);
+  border-top-color: var(--muted-foreground);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}

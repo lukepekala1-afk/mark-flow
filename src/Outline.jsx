@@ -1,39 +1,44 @@
 import styles from './Outline.module.css'
 
 export default function Outline({ items, activeId, onClickItem }) {
-  if (items.length === 0) {
-    return (
-      <aside className={styles.sidebar}>
-        <div className={styles.header}>
-          <span className={styles.title}>Outline</span>
-        </div>
-        <div className={styles.empty}>
-          <p>Add headings to your document to see the outline here.</p>
-          <p className={styles.hint}>Use # H1, ## H2, ### H3 …</p>
-        </div>
-      </aside>
-    )
-  }
-
   return (
-    <aside className={styles.sidebar}>
+    <aside className={styles.sidebar} aria-label="Document outline">
+      {/* Matches ReadScore .pane-header */}
       <div className={styles.header}>
-        <span className={styles.title}>Outline</span>
-        <span className={styles.count}>{items.length}</span>
+        <h2 className={styles.title}>
+          <span className={styles.step}>§</span>
+          Outline
+        </h2>
+        {items.length > 0 && (
+          <span className={styles.count} aria-label={`${items.length} headings`}>
+            {items.length}
+          </span>
+        )}
       </div>
-      <nav className={styles.nav}>
-        {items.map(item => (
-          <button
-            key={item.id}
-            className={`${styles.item} ${styles[`level${item.level}`]} ${activeId === item.id ? styles.active : ''}`}
-            onClick={() => onClickItem(item.id)}
-            title={item.text}
-          >
-            <span className={styles.marker}>{item.level <= 2 ? '§' : '·'}</span>
-            <span className={styles.text}>{item.text}</span>
-          </button>
-        ))}
-      </nav>
+
+      {items.length === 0 ? (
+        <div className={styles.empty}>
+          <p>Add headings to see the outline here.</p>
+          <p className={styles.emptyHint}># H1 · ## H2 · ### H3</p>
+        </div>
+      ) : (
+        <nav className={styles.nav} aria-label="Heading navigation">
+          {items.map(item => (
+            <button
+              key={item.id}
+              className={`${styles.item} ${styles[`level${item.level}`]} ${activeId === item.id ? styles.active : ''}`}
+              onClick={() => onClickItem(item.id)}
+              title={item.text}
+              type="button"
+            >
+              <span className={styles.marker} aria-hidden="true">
+                {item.level === 1 ? '—' : item.level === 2 ? '–' : '·'}
+              </span>
+              <span className={styles.text}>{item.text}</span>
+            </button>
+          ))}
+        </nav>
+      )}
     </aside>
   )
 }

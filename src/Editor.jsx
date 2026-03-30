@@ -1,18 +1,21 @@
-import { useRef, useCallback } from 'react'
+import { useRef, useCallback, useMemo } from 'react'
 import styles from './Editor.module.css'
+
+function countWords(text) {
+  return text.trim().split(/\s+/).filter(Boolean).length
+}
 
 export default function Editor({ markdown, onChange }) {
   const textareaRef = useRef(null)
+  const wordCount = useMemo(() => countWords(markdown), [markdown])
 
   const handleKeyDown = useCallback((e) => {
-    // Tab key inserts spaces instead of blurring
     if (e.key === 'Tab') {
       e.preventDefault()
       const start = e.target.selectionStart
       const end = e.target.selectionEnd
       const newVal = markdown.substring(0, start) + '  ' + markdown.substring(end)
       onChange(newVal)
-      // Restore cursor position after state update
       requestAnimationFrame(() => {
         if (textareaRef.current) {
           textareaRef.current.selectionStart = start + 2
@@ -20,23 +23,18 @@ export default function Editor({ markdown, onChange }) {
         }
       })
     }
-
-    // Ctrl/Cmd + B = bold
     if ((e.ctrlKey || e.metaKey) && e.key === 'b') {
-      e.preventDefault()
-      wrapSelection('**', '**')
+      e.preventDefault(); wrapSelection('**', '**')
     }
-
-    // Ctrl/Cmd + I = italic
     if ((e.ctrlKey || e.metaKey) && e.key === 'i') {
-      e.preventDefault()
-      wrapSelection('*', '*')
+      e.preventDefault(); wrapSelection('*', '*')
     }
-
-    // Ctrl/Cmd + K = link
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault(); wrapSelection('[', '](url)')
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault()
-      wrapSelection('[', '](url)')
+      document.getElementById('markflow-preview')?.scrollIntoView({ behavior: 'smooth' })
     }
   }, [markdown, onChange])
 
@@ -56,31 +54,54 @@ export default function Editor({ markdown, onChange }) {
   }, [markdown, onChange])
 
   return (
-    <div className={styles.pane}>
+    <section className={styles.pane} aria-labelledby="editor-heading">
+      {/* Matches ReadScore .pane-header */}
       <div className={styles.paneHeader}>
-        <span className={styles.paneLabel}>
-          <span className={styles.dot} />
-          Markdown
-        </span>
-        <span className={styles.hints}>
-          <kbd>⌘B</kbd> bold
-          <kbd>⌘I</kbd> italic
-          <kbd>⌘K</kbd> link
-          <kbd>Tab</kbd> indent
-        </span>
+        <h2 id="editor-heading" className={styles.paneTitle}>
+          <span className={styles.paneStep}>01</span>
+          Write your Markdown
+        </h2>
+        <div className={styles.charCounter} aria-live="polite">
+          <span className={styles.charCountVal}>{wordCount.toLocaleString()}</span> words
+        </div>
       </div>
+
       <textarea
         ref={textareaRef}
         className={styles.textarea}
         value={markdown}
         onChange={e => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
+        aria-label="Markdown text editor"
         spellCheck={false}
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="off"
-        placeholder="Start writing Markdown..."
+        placeholder="Paste or type your Markdown here…"
       />
-    </div>
+
+      {/* Matches ReadScore .input-actions */}
+      <div className={styles.inputActions}>
+        <button
+          className={`${styles.btn} ${styles.btnGhost}`}
+          type="button"
+          onClick={() => onChange('')}
+          aria-label="Clear editor"
+        >
+          <ClearIcon />
+          Clear
+        </button>
+        <span className={styles.dropHint} aria-hidden="true">⌘B bold · ⌘I italic · ⌘K link · Tab indent</span>
+      </div>
+    </section>
+  )
+}
+
+function ClearIcon() {
+  return (
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+      <line x1="1" y1="1" x2="10" y2="10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <line x1="10" y1="1" x2="1" y2="10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+    </svg>
   )
 }

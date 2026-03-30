@@ -1,0 +1,74 @@
+/* ── FOOTER — identical to ReadScore .site-footer ── */
+.siteFooter {
+  border-top: 1px solid var(--border);
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  background-color: var(--card);
+  flex-shrink: 0;
+  animation: fade-up 0.3s 0.15s var(--ease-out) both;
+  transition:
+    background-color var(--dur-mid) var(--ease-out),
+    border-color     var(--dur-mid) var(--ease-out);
+}
+
+/* Matches ReadScore .site-footer-inner */
+.siteFooterInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.siteFooterInner p {
+  opacity: 0.5;
+  font-family: var(--font-mono);
+}
+
+/* Matches ReadScore .changelog-toggle-btn exactly */
+.changelogToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.25em 0.65em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background    var(--dur-fast) var(--ease-out),
+    color         var(--dur-fast) var(--ease-out),
+    border-color  var(--dur-fast) var(--ease-out);
+}
+
+.changelogToggleBtn:hover {
+  background: var(--secondary);
+  color: var(--foreground);
+  border-color: var(--ring);
+}
+
+.changelogToggleBtn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Chevron — transition handled inline via style prop */
+.changelogToggleChevron {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+@media (max-width: 560px) {
+  .siteFooterInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+}
