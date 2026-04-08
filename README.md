@@ -1,94 +1,98 @@
-# ✦ MarkFlow
+# MarkFlow
 
-A split-pane Markdown editor built for documentation writers.
+**A browser-based Markdown editor built for documentation writers.**
 
-**App E · Phase 1 · Weeks 7–9**
+Write Markdown on the left, see live-rendered HTML on the right — with auto-generated document outline, word count, reading time, and HTML/PDF export.
+
+**Live App** → [markflow1.vercel.app](https://markflow1.vercel.app)
+
+---
+
+## What It Does
+
+MarkFlow is a split-pane Markdown editor that updates your preview in real time as you type. It automatically generates a document outline from your headings so you can navigate long documents instantly. Write your content, check the structure in the sidebar, then export when you're done.
+
+- Write Markdown in the left pane — preview renders live on the right
+- Document outline auto-generates from `#` headings and updates on every keystroke
+- Click any outline heading to jump to that section in the preview
+- Word count, character count, line count, and reading time shown in the header
+- Export your document as a standalone `.html` file or a `.pdf`
+- Autosaves to `localStorage` — your work survives a page refresh
+
+---
+
+## Stack
+
+- **React · Vite · marked.js · jsPDF**
+- CSS Modules — scoped, no global leakage
+- `localStorage` for autosave
+- No backend, no database, no login
+- Deploys as a static site on Vercel
 
 ---
 
 ## Features
 
-- ✍️ **Live preview** — rendered HTML updates as you type
-- 🗂 **Document outline** — auto-generated from headings, click to jump
-- 💾 **Autosave** — content persists in localStorage automatically
-- 📤 **Export HTML** — downloads a standalone, styled HTML file
-- 📄 **Export PDF** — generates a PDF from the rendered preview
-- ⌨️ **Keyboard shortcuts** — `⌘B` bold, `⌘I` italic, `⌘K` link, `Tab` indent
-
-## Tech Stack
-
-- **React 18** + **Vite**
-- **marked.js** — Markdown parsing
-- **jsPDF** + **html2canvas** — PDF export
-- **CSS Modules** — scoped styling
-- **localStorage** — autosave
+- Split-pane editor — Markdown source left, rendered HTML right
+- Live preview — updates on every keystroke via `marked.js`
+- Auto-generated document outline — built from heading elements, click-to-scroll
+- Active heading tracking — outline highlights the section you're reading
+- Keyboard shortcuts — `⌘B` bold · `⌘I` italic · `⌘K` link · `Tab` indent
+- Export HTML — downloads a fully styled, standalone `.html` file
+- Export PDF — generates a multi-page PDF from the rendered preview
+- Autosave — content persisted to `localStorage` automatically
+- Dark / light theme toggle — persisted across sessions
+- What's new panel — fetches GitHub Releases via API with sessionStorage caching
+- Matches the StyleGuard / ReadScore design system
 
 ---
 
-## Getting Started
+## Part of a 26-App Portfolio
 
-### 1. Install dependencies
+MarkFlow is **App E of 26** in a Phase 1 portfolio of browser-based documentation tools.
+
+| App | Name | Description |
+|-----|------|-------------|
+| A | StyleGuard | Documentation style checker |
+| B | GlossaryKit | Technical glossary manager |
+| C | DocStruct | Documentation template generator |
+| D | ReadScore | Readability analytics tool |
+| E | **MarkFlow** | **Markdown editor with live preview** |
+| … | … | … |
+
+---
+
+## Local Development
 
 ```bash
+git clone https://github.com/luke-pekala/mark-flow.git
+cd mark-flow
 npm install
-```
-
-### 2. Run development server
-
-```bash
 npm run dev
+# opens at http://localhost:5173
 ```
 
-Opens at **http://localhost:5173**
-
-### 3. Build for production
+To build for production:
 
 ```bash
 npm run build
+# output in /dist
 ```
-
-Output goes to `/dist` folder.
 
 ---
 
-## Deploying to Vercel
+## Deployment
 
-1. Push your project to GitHub
-2. Import repo in [vercel.com](https://vercel.com)
+Deploys to Vercel with zero configuration.
+
+1. Push to GitHub
+2. Import repo at [vercel.com](https://vercel.com)
 3. Set **Build Command** → `npm run build`
 4. Set **Output Directory** → `dist`
-5. Deploy ✓
+5. Deploy
 
 ---
 
-## Project Structure
+## License
 
-```
-markflow/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── main.jsx          ← React entry point
-│   ├── index.css         ← Global styles + Markdown preview CSS
-│   ├── App.jsx           ← Root component, state management
-│   ├── App.module.css
-│   ├── Toolbar.jsx       ← Stats bar + export buttons
-│   ├── Toolbar.module.css
-│   ├── Editor.jsx        ← Left pane textarea
-│   ├── Editor.module.css
-│   ├── Preview.jsx       ← Right pane rendered HTML
-│   ├── Preview.module.css
-│   ├── Outline.jsx       ← Sidebar heading navigator
-│   └── Outline.module.css
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-```
-
----
-
-## Portfolio Entry
-
-> **MarkFlow | React · Vite · marked.js**
-> "Split-pane Markdown editor with live preview, auto-generated document outline, word count, reading time, and HTML/PDF export. First React application — demonstrates component architecture, useState, and useEffect."
+MIT
